@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#244f3a"><meta name="description" content="Kumpulan bacaan, wirid, dan doa Pesantren Assunniyyah.">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<title>Awrad Assunniyyah</title><link rel="stylesheet" href="../shared/style.css"><script src="../shared/theme.js"></script>
+</head>
+<body data-page="app">
+<div class="splash" id="splash" aria-hidden="true"><img src="icons/icon-192.png" alt="" width="96" height="96"><p lang="ar" dir="rtl">أوراد السنية</p><span>Awrad Assunniyyah</span></div>
+<script>try{if(sessionStorage.getItem('awrad_splash'))document.getElementById('splash').remove();else sessionStorage.setItem('awrad_splash','1')}catch(e){}</script>
+<header class="topbar">
+  <div class="brand"><div class="brand-mark" aria-hidden="true">أ</div><div><b>Awrad Assunniyyah</b><small>أوراد السنية · Pesantren Assunniyyah</small></div></div>
+  <button class="icon-btn install-btn" id="installBtn" hidden>Pasang aplikasi</button>
+</header>
+<main class="container app-container">
+  <section class="welcome">
+    <div class="welcome-kicker"><span class="ornament">✧</span><p class="eyebrow">DZIKIR &amp; DOA</p><span class="ornament">✧</span></div>
+    <h1 lang="ar" dir="rtl">أوراد السنية</h1>
+    <h2>Menemani Hari dengan Dzikir</h2>
+    <p class="muted">Kumpulan bacaan, wirid, dan doa Pesantren Assunniyyah.</p>
+  </section>
+  <section class="featured-reading" aria-label="Bacaan pilihan">
+    <div class="featured-pattern" aria-hidden="true">۞</div>
+    <div class="featured-copy"><span class="featured-label">MULAI DARI SINI</span><h2>Luangkan waktu untuk berdzikir</h2><p>Temukan bacaan harian dalam satu ruang yang tenang dan nyaman.</p><button class="featured-action" id="startReading">Jelajahi bacaan <span aria-hidden="true">←</span></button></div>
+  </section>
+  <section class="search-wrap" aria-label="Pencarian bacaan"><span class="search-symbol" aria-hidden="true">⌕</span><input id="searchInput" type="search" placeholder="Cari judul, lafaz Arab, atau terjemahan…" aria-label="Cari bacaan"></section>
+  <section class="section-heading"><div><h2>Menu Utama</h2></div><span class="section-flourish" aria-hidden="true">✧</span></section>
+  <section id="homeGrid" class="menu-grid"></section>
+  <section id="contentPanel" class="panel" hidden></section>
+  <section class="panel notes-panel"><div class="panel-head"><div><h2>Catatan</h2></div><span class="notes-icon" aria-hidden="true">✎</span></div><p class="muted notes-intro">Simpan pengingat atau catatan pentingmu di sini.</p><textarea id="noteInput" rows="3" placeholder="Tulis catatan pribadi di sini…"></textarea><button class="primary" id="saveNote">Simpan catatan</button><p class="muted tiny" id="noteStatus">Catatan tersimpan di perangkat ini.</p></section>
+  <footer class="app-footer"><span class="footer-mark">أ</span><p>أوراد السنية</p><small>Pesantren Assunniyyah</small></footer>
+</main>
+<nav class="bottom-nav" aria-label="Navigasi utama"><a class="active" href="./"><span class="nav-icon">⌂</span><span>Beranda</span></a><a href="#saved" id="savedNav"><span class="nav-icon">♡</span><span>Favorit</span></a><a href="../admin/"><span class="nav-icon">⚙</span><span>Admin</span></a></nav>
+<script src="../shared/data.js"></script><script src="../shared/look.js"></script><script src="app.js"></script><script src="extra.js"></script><script src="extra2.js"></script>
+</body></html>
