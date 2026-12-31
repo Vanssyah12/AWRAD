@@ -10,9 +10,6 @@ if(s.primary)all('.splash',e=>e.style.background=s.primary);
 if(s.hero)all('.featured-reading',e=>e.style.background=`linear-gradient(90deg,rgba(0,0,0,.65),rgba(0,0,0,.25)),url(${s.hero}) center/cover`);
 if(s.ornament)all('.featured-pattern',e=>e.innerHTML=`<img src="${s.ornament}" alt="" style="width:110px;height:110px;object-fit:contain;opacity:.5">`);all('.featured-pattern',e=>e.style.display=s.hideOrnament?'none':'');
 if(s.cover&&!document.getElementById('cover')){const i=new Image();i.id='cover';i.alt='';i.src=s.cover;i.style.cssText='width:100%;max-height:280px;object-fit:cover;border-radius:22px';document.querySelector('.welcome').prepend(i)}
-const v=(s.saran||'').trim(),form=/^https:\/\//.test(v),wa=v.replace(/[\s+-]/g,'').replace(/^0/,'62');
-if((form||/^\d{9,15}$/.test(wa))&&!document.getElementById('saranBox')&&document.querySelector('.app-container')){const box=document.createElement('section');box.id='saranBox';box.innerHTML='<h2>Saran</h2>'+(form?'':'<textarea rows="4" placeholder="Tulis saran Anda..." aria-label="Saran"></textarea>')+'<button type="button" class="primary">'+(form?'Isi formulir saran':'Kirim lewat WhatsApp')+'</button>';
-box.querySelector('button').onclick=()=>{const t=box.querySelector('textarea');if(t&&!t.value.trim()){t.focus();return}window.open(form?v:`https://wa.me/${wa}?text=${encodeURIComponent('Saran Awrad Assunniyyah: '+t.value.trim())}`,'_blank','noopener')};document.querySelector('.app-container').append(box)}
 all('a[href*="admin"]',e=>e.style.display=s.hideAdmin!==false?'none':'')}
 apply();new MutationObserver(apply).observe(root,{attributeFilter:['data-theme']});addEventListener('DOMContentLoaded',apply);
 if(document.body.dataset.page==='app')fetch('konten.json',{cache:'no-store'}).then(r=>r.ok?r.json():null).then(p=>{if(!p||p.v!==1)return;const synced=get('awrad_synced_v1')||{};let changed=false;

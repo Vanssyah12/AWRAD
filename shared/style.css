@@ -174,3 +174,27 @@ button,select,input:not([type=checkbox]):not([type=range]){min-height:44px}
 .install-row{display:flex;align-items:center;gap:12px}.install-row img{border-radius:12px}.install-row .primary{flex:none;border-radius:999px;padding:0 22px}
 #installHelp ol{margin:12px 0 4px;padding-left:20px;line-height:1.7;font-size:14px}
 #installClose{display:block;margin:6px auto 0;min-height:32px;background:none;border:0;color:var(--card-sub);font:inherit;font-size:13px;text-decoration:underline;cursor:pointer}
+
+/* Reader mode fix: hide every translation element in Kitab mode. */
+.reader-page.kitab-mode .reader-translation,
+.reader-page.kitab-mode .paired-translation{display:none!important}
+/* kartu bacaan dan halaman baca */
+.reading-card-row{position:relative;overflow:hidden}
+.reading-card-row::after{content:"";position:absolute;right:28px;top:-38px;width:92px;height:92px;transform:rotate(45deg);border:1px solid color-mix(in srgb,var(--ui-gold) 35%,transparent);box-shadow:inset 0 0 0 7px transparent,inset 0 0 0 8px color-mix(in srgb,var(--ui-gold) 22%,transparent);pointer-events:none}
+.reading-card-row .reading-card-main,.reading-card-row .bookmark{position:relative;z-index:1}
+.reading-card-main:focus,.reading-card-main:focus-visible{outline:0}.reading-card-row:focus-within{border-color:var(--ui-gold)!important;box-shadow:0 0 0 3px color-mix(in srgb,var(--ui-gold) 35%,transparent)}
+.reading-card-main::before{box-shadow:0 0 0 2px var(--card),0 0 0 3px var(--ui-gold)}
+#readerPage:not(.guide-page){background:var(--card);color:var(--card-ink);border:1px solid var(--ui-gold)!important;border-radius:24px;box-shadow:inset 0 0 0 5px var(--card),inset 0 0 0 6px color-mix(in srgb,var(--ui-gold) 45%,transparent),0 10px 26px rgba(0,0,0,.08);padding:30px 22px!important}
+#readerPage:not(.guide-page)>*+*{border-top:1px solid color-mix(in srgb,var(--ui-gold) 30%,transparent);padding-top:18px;margin-top:18px}
+#saranLink{background:none;border:0;padding:0;font:inherit;color:inherit;text-decoration:underline;cursor:pointer;min-height:0}
+#saranBox[hidden]{display:none}
+.menu-card[data-category="Dalail"]::after{content:"Shalawat dan dalail"}
+.menu-card[data-category="Panduan Bermasyarakat"]::after{content:"Tuntunan hidup bermasyarakat"}
+.reading-card-row::after{right:-46px;top:-46px;opacity:.6}
+.mode-opts{display:flex;flex-wrap:wrap;gap:16px;width:100%;flex-basis:100%;grid-column:1/-1;font-size:14px}.mode-opts label{display:flex;align-items:center;gap:6px}
+input[data-name]{width:100%!important;min-width:150px;box-sizing:border-box;padding:0 12px!important;color:inherit;font-size:14px}
+.audio-box{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:12px 0}.audio-box audio{flex:1;min-width:220px}
+#calBox{display:grid;gap:10px;margin:24px 0;padding:18px;background:var(--card);color:var(--card-ink);border:1px solid color-mix(in srgb,var(--ui-gold) 45%,transparent);border-radius:20px}#calBox h2,#calBox p{margin:0}#calBox p{font-size:13px;color:var(--card-sub)}#calBox label{display:grid;gap:4px;font-size:14px}#calBox select,#calBox input{padding:0 10px;border-radius:12px;font:inherit}
+.visit-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:10px}.visit{display:grid;gap:4px;text-align:center;padding:14px;border-radius:16px;border:1px solid color-mix(in srgb,var(--ui-gold) 45%,transparent);background:var(--card);color:var(--card-ink)}.visit b{font-size:26px}.visit span{font-size:12.5px;color:var(--card-sub)}#visitors{margin-bottom:20px}
+.search-wrap{scroll-margin-top:84px}
+#contentPanel article.reading:not(.reading-card-row) p{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;margin:6px 0}#contentPanel article.reading p:empty{display:none}

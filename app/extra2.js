@@ -17,7 +17,7 @@ const draw=()=>{$('tasbihBtn').textContent=n;try{localStorage.setItem('awrad_tas
 main.append(el('nav','<a href="bantuan.html">Bantuan</a> · <a href="privasi.html">Kebijakan Privasi</a>','foot'));
 })();
 // panduan hanya berisi petunjuk, tanpa alat baca
-(()=>{const base=openReader;openReader=(id,mode)=>{const before=localStorage.getItem('awrad_last_v1');base(id,mode);const item=getData().find(x=>x.id===id),page=document.getElementById('readerPage');if(!page||item?.category!=='Panduan')return;
+(()=>{const base=openReader;openReader=(id,mode)=>{const before=localStorage.getItem('awrad_last_v1');base(id,mode);const item=getData().find(x=>x.id===id),page=document.getElementById('readerPage');if(!page||!['Panduan','Panduan Bermasyarakat'].includes(item?.category))return;
 panel.querySelectorAll('.reader-settings,.reader-title .muted,.reader-title .tag,#readerFavorite,#fullBtn,.counter,.parts').forEach(x=>x.remove());panel.classList.remove('full');
 const p=document.createElement('p');p.style.whiteSpace='pre-line';p.textContent=[item.translation,item.body].filter(Boolean).join('\n\n')||'Panduan belum tersedia.';page.className='guide-page';page.replaceChildren(p);
 if(before)localStorage.setItem('awrad_last_v1',before);else localStorage.removeItem('awrad_last_v1')}})();
@@ -31,3 +31,11 @@ search.before(card);let ask=null;addEventListener('beforeinstallprompt',e=>{e.pr
 card.querySelector('#installNow').onclick=async()=>{if(ask){const a=ask;ask=null;a.prompt();await a.userChoice;return}const help=card.querySelector('#installHelp');help.hidden=false;
 help.innerHTML=ios?'<ol><li>Buka halaman ini di <b>Safari</b>.</li><li>Tekan tombol <b>Bagikan</b> (kotak dengan panah ke atas).</li><li>Pilih <b>Tambah ke Layar Utama</b>, lalu <b>Tambah</b>.</li></ol>':'<ol><li>Buka halaman ini di <b>Chrome</b>, bukan dari dalam WhatsApp.</li><li>Tekan <b>titik tiga ⋮</b> di kanan atas.</li><li>Pilih <b>Instal aplikasi</b> atau <b>Tambahkan ke layar utama</b>.</li></ol>'};
 card.querySelector('#installClose').onclick=()=>{try{sessionStorage.setItem('awrad_install_closed','1')}catch{}card.remove()}})();
+// mode baca yang dimatikan admin, dan kolom saran di bagian bawah
+(()=>{const get=k=>{try{return JSON.parse(localStorage.getItem(k))}catch{return null}},look=()=>get('awrad_publish_v1')||get('awrad_published_v1')?.look||{};
+const base=openReader;openReader=(id,mode)=>{const item=getData().find(x=>x.id===id),m=(get('awrad_menu_config_v1')||[]).find(x=>x.category===item?.category)||{},only=m.noKitab&&!m.noTerjemah?'terjemahan':m.noTerjemah&&!m.noKitab?'kitab':null;base(id,only||mode);if(only)panel.querySelector('.mode-switch')?.remove()};
+const foot=document.querySelector('.foot');if(!foot)return;const link=document.createElement('button');link.type='button';link.id='saranLink';link.textContent='Saran';foot.append(' · ',link);
+const v=(look().saran||'').trim(),form=/^https:\/\//.test(v),wa=v.replace(/[\s+-]/g,'').replace(/^0/,'62'),ok=form||/^\d{9,15}$/.test(wa);
+const box=document.createElement('section');box.id='saranBox';box.hidden=true;box.innerHTML='<h2>Saran</h2>'+(!ok?'<p>Pengiriman saran belum tersedia.</p>':(form?'':'<textarea rows="4" placeholder="Tulis saran Anda..." aria-label="Saran"></textarea>')+'<button type="button" class="primary">'+(form?'Isi formulir saran':'Kirim lewat WhatsApp')+'</button>');foot.after(box);
+link.onclick=()=>{box.hidden=!box.hidden;if(!box.hidden)box.scrollIntoView({block:'center'})};
+const send=box.querySelector('button');if(send)send.onclick=()=>{const t=box.querySelector('textarea');if(t&&!t.value.trim())return t.focus();window.open(form?v:`https://wa.me/${wa}?text=${encodeURIComponent('Saran Awrad Assunniyyah: '+t.value.trim())}`,'_blank','noopener')}})();
