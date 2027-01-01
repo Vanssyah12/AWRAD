@@ -9,9 +9,7 @@ panel.querySelectorAll('.open-reader').forEach(b=>b.onclick=()=>openReader(b.dat
 // 3.11 posisi terakhir, 3.13 layar penuh, 4.6-4.7 penghitung
 const base=openReader;openReader=(id,mode)=>{const keep=current===id&&panel.classList.contains('full');base(id,mode);if(!$('readerPage'))return;current=id;panel.classList.toggle('full',keep);
 const full=document.createElement('button');full.className='ghost';full.id='fullBtn';const label=()=>full.textContent=panel.classList.contains('full')?'Keluar layar penuh':'Layar penuh';full.onclick=()=>{panel.classList.toggle('full');label()};label();$('readerBack').after(full);
-const box=document.createElement('div');box.className='counter';box.innerHTML='<button class="primary" id="countBtn"></button><label>Target <input id="countTarget" type="number" min="0" inputmode="numeric"></label><button class="ghost" id="countReset">Ulangi dari nol</button>';$('readerPage').after(box);
-const all=get(COUNT,{}),c=all[id]||{n:0,target:0},draw=()=>{$('countBtn').textContent=`Hitung: ${c.n}${c.target?' / '+c.target:''}${c.target&&c.n>=c.target?' (tercapai)':''}`;all[id]=c;set(COUNT,all)};
-$('countTarget').value=c.target||'';$('countBtn').onclick=()=>{c.n++;if(c.target&&c.n===c.target)navigator.vibrate?.(200);draw()};$('countTarget').oninput=e=>{c.target=Math.max(0,parseInt(e.target.value)||0);draw()};$('countReset').onclick=()=>{if(confirm('Kembalikan hitungan ke nol?')){c.n=0;draw()}};draw();
+// Penghitung lama digantikan panel Tasbih Digital opsional.
 const old=get(LAST,null);set(LAST,{id,offset:old&&old.id===id?old.offset:0});};
 addEventListener('scroll',()=>{const p=$('readerPage');if(current&&p&&!panel.hidden&&!panel.classList.contains('full'))set(LAST,{id:current,offset:Math.max(0,-p.getBoundingClientRect().top)})},{passive:true});
 new MutationObserver(()=>{if(!$('readerPage'))panel.classList.remove('full')}).observe(panel,{childList:true});

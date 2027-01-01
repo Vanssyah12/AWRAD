@@ -11,9 +11,7 @@ prev.onclick=()=>show(pos[id]-1);next.onclick=()=>show(pos[id]+1);sel.onchange=(
 document.addEventListener('click',e=>{const c=e.target.closest('.menu-card');const t=c&&{Pencarian:'searchInput',Catatan:'noteInput'}[c.dataset.category];if(!t)return;e.stopPropagation();e.preventDefault();panel.hidden=true;$(t).scrollIntoView({block:'center'});$(t).focus({preventScroll:true})},true);
 const main=document.querySelector('.app-container'),el=(tag,html,cls)=>{const x=document.createElement(tag);x.innerHTML=html;if(cls)x.className=cls;return x};
 
-// tasbih digital
-if(!look().hideTasbih){let n=+get('awrad_tasbih_v1')||0;const t=el('section','<h2>Tasbih Digital</h2><button type="button" class="primary" id="tasbihBtn"></button><button type="button" class="ghost" id="tasbihReset">Ulangi dari nol</button>','tasbih');main.append(t);
-const draw=()=>{$('tasbihBtn').textContent=n;try{localStorage.setItem('awrad_tasbih_v1',n)}catch{}};$('tasbihBtn').onclick=()=>{n++;draw()};$('tasbihReset').onclick=()=>{if(confirm('Kembalikan tasbih ke nol?')){n=0;draw()}};draw()}
+// Tasbih kini tampil sebagai panel opsional di dalam halaman bacaan.
 main.append(el('nav','<a href="bantuan.html">Bantuan</a> · <a href="privasi.html">Kebijakan Privasi</a>','foot'));
 })();
 // panduan hanya berisi petunjuk, tanpa alat baca

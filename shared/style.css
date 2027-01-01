@@ -198,3 +198,26 @@ input[data-name]{width:100%!important;min-width:150px;box-sizing:border-box;padd
 .visit-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:10px}.visit{display:grid;gap:4px;text-align:center;padding:14px;border-radius:16px;border:1px solid color-mix(in srgb,var(--ui-gold) 45%,transparent);background:var(--card);color:var(--card-ink)}.visit b{font-size:26px}.visit span{font-size:12.5px;color:var(--card-sub)}#visitors{margin-bottom:20px}
 .search-wrap{scroll-margin-top:84px}
 #contentPanel article.reading:not(.reading-card-row) p{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;margin:6px 0}#contentPanel article.reading p:empty{display:none}
+
+/* Tasbih digital mengambang — panel opsional per bacaan */
+.tasbih-float{position:fixed;z-index:80;right:14px;bottom:calc(82px + env(safe-area-inset-bottom));width:min(290px,calc(100vw - 28px));border:1px solid var(--t3);border-radius:18px;background:var(--t2);color:var(--t1);box-shadow:0 12px 36px rgba(0,0,0,.18);overflow:hidden}
+.tasbih-float[hidden]{display:none!important}.tasbih-head{display:flex;align-items:center;gap:7px;padding:10px 12px;background:var(--t9);cursor:move;touch-action:none}.tasbih-head>span{display:grid;gap:2px;flex:1}.tasbih-head small{font-size:9px;letter-spacing:.12em;color:var(--t6)}.tasbih-head b{font-size:13px}.tasbih-icon{width:30px;height:30px;border:0;border-radius:50%;background:var(--t14);color:var(--t6);font-size:18px}.tasbih-main{display:grid;gap:9px;padding:12px}.tasbih-count{text-align:center;font-size:38px;line-height:1.1;font-weight:700;font-variant-numeric:tabular-nums;color:var(--t6)}.tasbih-target{text-align:center;font-size:11px;color:var(--t7)}.tasbih-custom-target{display:flex;align-items:center;justify-content:center;gap:8px;font-size:12px}.tasbih-custom-target input{width:76px;padding:5px 7px;border:1px solid var(--t3);border-radius:8px;background:transparent;color:inherit}.tasbih-progress{height:5px;border-radius:9px;background:var(--t14);overflow:hidden}.tasbih-progress span{display:block;height:100%;width:0;background:#397653;transition:width .15s}.tasbih-actions{display:flex;gap:8px}.tasbih-actions button{flex:1;min-height:38px;border-radius:10px}.tasbih-add{border:0;background:#245b3c;color:#fff;font-weight:700}.tasbih-reset{border:1px solid var(--t3);background:transparent;color:inherit}.tasbih-float.is-compact{width:145px}.tasbih-float.is-compact .tasbih-main{display:none}.tasbih-float.target-done .tasbih-count{color:#397653}.tasbih-toggle{font-size:12px!important;padding:7px 10px!important}
+@media(max-width:480px){.tasbih-float{right:10px;bottom:calc(76px + env(safe-area-inset-bottom));width:min(270px,calc(100vw - 20px))}.tasbih-float.is-compact{width:138px}}
+
+/* Penanda kata/frasa Arab dan instruksi pengulangan */
+.arabic-mark-underline{text-decoration-line:underline;text-decoration-style:solid;text-decoration-color:var(--t6);text-decoration-thickness:2px;text-underline-offset:.16em;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.arabic-mark-highlight{background:rgba(214,177,89,.25);border-radius:4px;padding:0 .08em;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.reading-instructions{display:grid;gap:6px;margin:0 0 12px;padding:0 8px}
+.reading-instruction{display:flex;align-items:flex-start;gap:8px;font:500 12px/1.7 'DM Sans',sans-serif;color:var(--t7);background:var(--t9);border-inline-start:3px solid var(--t6);border-radius:8px;padding:7px 10px}
+.instruction-label{flex:0 0 auto;font-size:10px;font-weight:700;letter-spacing:.04em;color:var(--t6);text-transform:uppercase}
+.annotation-editor{border:1px dashed var(--t3);border-radius:11px;padding:10px;margin:12px 0;background:var(--t79)}
+.annotation-editor-head{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.annotation-row{display:grid;grid-template-columns:minmax(90px,1fr) 110px minmax(120px,1.3fr) 32px;gap:6px;margin-top:8px;align-items:center}
+.annotation-row input,.annotation-row select{min-width:0;width:100%;padding:8px;border:1px solid var(--t3);border-radius:8px;background:var(--t2);color:var(--t1);font:12px 'DM Sans',sans-serif}
+@media(max-width:600px){.annotation-row{grid-template-columns:1fr 1fr}.annotation-row input[data-mark-note]{grid-column:1/-1}.annotation-row button{grid-column:2;justify-self:end}}
+
+.resume-reading{margin-top:10px;border-color:var(--t3);font-size:12px}
+.tashih-status{display:inline-block;padding:4px 7px;border-radius:7px;background:var(--t9);font-size:11px;white-space:nowrap;color:var(--t7)}
+.tashih-status.status-dalam-tashih{background:rgba(214,177,89,.18);color:#8b681b}
+.tashih-status.status-disahkan{background:rgba(57,118,83,.14);color:#397653}
+.reader-controls select{display:block;width:100%;margin-top:8px;padding:7px;border:1px solid var(--t3);border-radius:8px;background:var(--t2);color:var(--t1)}
