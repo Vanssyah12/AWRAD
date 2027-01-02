@@ -50,32 +50,42 @@ function openReader(id,mode){
  const prefs=JSON.parse(localStorage.getItem(READER_PREF)||'null')||{mode:'kitab',arabicSize:40,translationSize:14,lineSpace:24};
  mode=mode||prefs.mode||'kitab';
  const saved=getBookmarks().includes(id);
- try{localStorage.setItem('awrad_last_read_v1',JSON.stringify({id,title:item.title,category:item.category,at:new Date().toISOString()}));}catch{}
  panel.hidden=false;
  panel.innerHTML=`<div class="reader-toolbar"><button class="ghost" id="readerBack">← Kembali</button><button class="bookmark" id="readerFavorite" aria-label="Favorit">${saved?'♥':'♡'}</button></div>
  <div class="reader-title"><span class="tag">${escapeHtml(item.category||'Bacaan')}</span><h2>${escapeHtml(item.title)}</h2><p class="muted">Pilih tampilan yang paling nyaman untuk membaca.</p></div>
  <div class="reader-settings"><div class="mode-switch" role="group" aria-label="Mode bacaan"><button class="mode-btn ${mode==='kitab'?'selected':''}" data-mode="kitab">Mode Kitab</button><button class="mode-btn ${mode==='terjemahan'?'selected':''}" data-mode="terjemahan">Mode Terjemahan</button></div>
- <div class="reader-controls"><label>Ukuran huruf Arab <input id="arabicSize" type="range" min="24" max="54" value="${prefs.arabicSize}"></label><label>Ukuran terjemahan <input id="translationSize" type="range" min="12" max="24" value="${prefs.translationSize}"></label><label>Jarak antarbaris <input id="lineSpace" type="range" min="16" max="32" value="${prefs.lineSpace}"></label><label>Jenis huruf Arab <select id="arabicFont"><option value="Amiri">Amiri</option><option value="Noto Naskh Arabic">Noto Naskh</option><option value="Scheherazade">Scheherazade</option></select></label></div></div>
+ <div class="reader-controls"><label>Ukuran huruf Arab <input id="arabicSize" type="range" min="24" max="54" value="${prefs.arabicSize}"></label><label>Ukuran terjemahan <input id="translationSize" type="range" min="12" max="24" value="${prefs.translationSize}"></label><label>Jarak antarbaris <input id="lineSpace" type="range" min="16" max="32" value="${prefs.lineSpace}"></label></div></div>
  <article class="reader-page ${mode==='kitab'?'kitab-mode':'translation-mode'}" id="readerPage">${Array.isArray(item.segments)&&item.segments.length?`<div class="paired-readings">${item.segments.map((part,i)=>`<section class="paired-reading"><span class="paired-number">${i+1}</span>${part.title?`<h3 class="paired-heading">${escapeHtml(part.title)}</h3>`:''}${part.arabic?`<p class="reader-arabic" dir="rtl" lang="ar">${renderAnnotatedArabic(part)}</p>${renderAnnotationNotes(part)}`:''}${part.translation?`<p class="paired-translation">${escapeHtml(part.translation)}</p>`:''}</section>`).join('')}</div>`:`<p class="reader-arabic" id="readerArabic" dir="rtl" lang="ar">${escapeHtml(item.arabic||'Teks Arab belum tersedia.')}</p><div class="reader-translation" id="readerTranslation"><h3>Terjemahan</h3><p>${escapeHtml(item.translation||'Terjemahan belum tersedia.')}</p></div>`}${item.body?`<div class="reader-notes"><p>${escapeHtml(item.body)}</p></div>`:''}</article>`;
  document.getElementById('readerBack').onclick=()=>openMenu(item.category||'Awrad Assunniyyah');
  document.getElementById('readerFavorite').onclick=()=>{let ids=getBookmarks();let exists=ids.includes(id);ids=exists?ids.filter(x=>x!==id):[...ids,id];localStorage.setItem(BOOK,JSON.stringify(ids));document.getElementById('readerFavorite').textContent=exists?'♡':'♥';};
  panel.querySelectorAll('[data-mode]').forEach(btn=>btn.onclick=()=>{let p=JSON.parse(localStorage.getItem(READER_PREF)||'null')||{arabicSize:40,translationSize:14,lineSpace:24};p.mode=btn.dataset.mode;localStorage.setItem(READER_PREF,JSON.stringify(p));openReader(id,btn.dataset.mode);});
  const arabicNodes=panel.querySelectorAll('.reader-arabic'),translationNodes=panel.querySelectorAll('.reader-translation p,.paired-translation');
- const fontSelect=document.getElementById('arabicFont');fontSelect.value=prefs.arabicFont||'Amiri';arabicNodes.forEach(el=>el.style.fontFamily=`'${fontSelect.value}',serif`);
- const saveReaderPrefs=()=>localStorage.setItem(READER_PREF,JSON.stringify({mode,arabicSize:Number(document.getElementById('arabicSize').value),translationSize:Number(document.getElementById('translationSize').value),lineSpace:Number(document.getElementById('lineSpace').value),arabicFont:document.getElementById('arabicFont').value}));
+ const saveReaderPrefs=()=>localStorage.setItem(READER_PREF,JSON.stringify({mode,arabicSize:Number(document.getElementById('arabicSize').value),translationSize:Number(document.getElementById('translationSize').value),lineSpace:Number(document.getElementById('lineSpace').value)}));
  arabicNodes.forEach(el=>{el.style.fontSize=prefs.arabicSize+'px';el.style.lineHeight=(prefs.lineSpace/10).toFixed(1)});translationNodes.forEach(el=>el.style.fontSize=prefs.translationSize+'px');
  document.getElementById('arabicSize').oninput=e=>{arabicNodes.forEach(el=>el.style.fontSize=e.target.value+'px');saveReaderPrefs();};
  document.getElementById('translationSize').oninput=e=>{translationNodes.forEach(el=>el.style.fontSize=e.target.value+'px');saveReaderPrefs();};
  document.getElementById('lineSpace').oninput=e=>{arabicNodes.forEach(el=>el.style.lineHeight=(e.target.value/10).toFixed(1));saveReaderPrefs();};
- fontSelect.onchange=e=>{arabicNodes.forEach(el=>el.style.fontFamily=`'${e.target.value}',serif`);saveReaderPrefs();};
  panel.scrollIntoView({behavior:'smooth',block:'start'});
 }
 document.getElementById('searchInput').addEventListener('input',e=>{let q=e.target.value.trim().toLowerCase();if(!q){panel.hidden=true;return;}let hits=getData().filter(x=>(x.title+' '+x.category+' '+x.arabic+' '+x.translation+' '+x.body+' '+(x.segments||[]).map(p=>p.arabic+' '+p.translation).join(' ')).toLowerCase().includes(q));panel.hidden=false;panel.innerHTML=`<div class="panel-head"><h2>Hasil pencarian</h2></div>${hits.map(x=>`<article class="reading reading-card-row"><button class="reading-card-main" data-reading-id="${escapeHtml(x.id)}" aria-label="Buka bacaan ${escapeHtml(x.title)}"><h3>${escapeHtml(x.title)}</h3><span class="reading-open-hint" aria-hidden="true">↗</span></button></article>`).join('')||'<p class="muted">Tidak ditemukan.</p>'}`;panel.querySelectorAll('.reading-card-main').forEach(btn=>btn.onclick=()=>openReader(btn.dataset.readingId));});
 document.getElementById('startReading').onclick=()=>openMenu('Awrad Assunniyyah');
-document.getElementById('saveNote').onclick=()=>{localStorage.setItem(NOTE,document.getElementById('noteInput').value);document.getElementById('noteStatus').textContent='Catatan tersimpan.';};
-document.getElementById('noteInput').value=localStorage.getItem(NOTE)||'';
+// Catatan: banyak catatan, masing-masing berjudul
+(()=>{const LIST='awrad_notes_v1',$=id=>document.getElementById(id);let editing=null;
+const load=()=>{try{const a=JSON.parse(localStorage.getItem(LIST));if(Array.isArray(a))return a}catch{}const old=localStorage.getItem(NOTE);return old&&old.trim()?[{id:'lama',title:'Catatan lama',text:old,at:Date.now()}]:[]};
+const store=a=>{try{localStorage.setItem(LIST,JSON.stringify(a));return true}catch{$('noteStatus').textContent='Gagal menyimpan. Penyimpanan HP mungkin penuh.';return false}};
+const clear=()=>{editing=null;$('noteTitle').value='';$('noteInput').value='';$('saveNote').textContent='Simpan catatan';$('cancelNote').hidden=true};
+const draw=()=>{const notes=load();$('noteList').replaceChildren(...notes.map(n=>{const card=document.createElement('article');card.className='note-card';
+ card.innerHTML=`<button type="button" class="note-open"><b>${escapeHtml(n.title)}</b><span>${escapeHtml(n.text)}</span><small>${new Date(n.at).toLocaleDateString('id-ID',{day:'numeric',month:'short',year:'numeric'})}</small></button><button type="button" class="small-btn danger">Hapus</button>`;
+ const [open,del]=card.querySelectorAll('button');
+ open.onclick=()=>{editing=n.id;$('noteTitle').value=n.title;$('noteInput').value=n.text;$('saveNote').textContent='Simpan perubahan';$('cancelNote').hidden=false;$('noteStatus').textContent='Sedang mengubah catatan.';$('noteTitle').scrollIntoView({block:'center'})};
+ del.onclick=()=>{if(!confirm('Hapus catatan "'+n.title+'"?'))return;if(store(load().filter(x=>x.id!==n.id))){if(editing===n.id)clear();$('noteStatus').textContent='Catatan dihapus.';draw()}};
+ return card}))};
+$('saveNote').onclick=()=>{const text=$('noteInput').value.trim(),title=$('noteTitle').value.trim();if(!text&&!title){$('noteStatus').textContent='Tulis judul atau isi dulu.';return}
+ const note={id:editing||'n'+Date.now(),title:title||'Tanpa judul',text,at:Date.now()};
+ if(store([note,...load().filter(x=>x.id!==note.id)])){clear();$('noteStatus').textContent='Catatan tersimpan.';draw()}};
+$('cancelNote').onclick=()=>{clear();$('noteStatus').textContent='Perubahan dibatalkan.'};
+draw()})();
 document.getElementById('savedNav').onclick=e=>{e.preventDefault();openMenu('Favorit');};
 function escapeHtml(s=''){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
 renderGrid();
-try{const last=JSON.parse(localStorage.getItem('awrad_last_read_v1')||'null');if(last&&last.id&&getData().some(x=>x.id===last.id)){const b=document.createElement('button');b.type='button';b.className='ghost resume-reading';b.textContent='Lanjutkan membaca: '+(last.title||'Bacaan terakhir');b.onclick=()=>openReader(last.id);document.querySelector('.featured-copy')?.append(b);}}catch{}
 window.addEventListener('storage',e=>{if(e.key===MENU)renderGrid();});if('serviceWorker'in navigator)navigator.serviceWorker.register('./sw.js');

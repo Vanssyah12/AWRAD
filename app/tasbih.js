@@ -38,10 +38,7 @@
   $('tasbihClose').onclick=()=>{user.enabled=false;saveUser();hide()};
   $('tasbihCustomTarget').addEventListener('change',e=>{current().target=Math.max(0,Math.min(99999,parseInt(e.target.value||'0',10)||0));save();draw()});
   $('tasbihMin').onclick=()=>setDisplay(user.display==='compact'?'floating':'compact');
-  panelEl.querySelector('.tasbih-head').addEventListener('pointerdown',startDrag);
-  panelEl.querySelector('.tasbih-head').addEventListener('pointermove',moveDrag);
-  panelEl.querySelector('.tasbih-head').addEventListener('pointerup',endDrag);
-  panelEl.querySelector('.tasbih-head').addEventListener('pointercancel',endDrag);
+  ['pointerdown','pointermove','pointerup','pointercancel'].forEach((t,i)=>panelEl.addEventListener(t,[startDrag,moveDrag,endDrag,endDrag][i]));
  }
  function draw(){
   if(!panelEl||!activeId)return;const c=current(),target=effectiveTarget(),n=c.n||0;
@@ -59,7 +56,7 @@
   $('tasbihMin').textContent=mode==='compact'?'+':'−';
   $('tasbihMin').setAttribute('aria-label',mode==='compact'?'Perbesar panel':'Minimalkan');
   $('tasbihMain')?.remove();
-  const main=panelEl.querySelector('.tasbih-main');if(main)main.hidden=mode==='compact';
+  const main=panelEl.querySelector('.tasbih-main');if(main)main.hidden=false;
  }
  function show(){
   if(!canShow())return;
@@ -68,11 +65,15 @@
   setDisplay(user.display==='compact'?'compact':'floating');
   if(restoreBtn)restoreBtn.setAttribute('aria-pressed','true');
   draw();
+  keepInside();
  }
  function hide(){if(panelEl)panelEl.hidden=true;if(restoreBtn)restoreBtn.setAttribute('aria-pressed','false')}
- function startDrag(e){if(e.target.closest('button'))return;drag={x:e.clientX,y:e.clientY,left:panelEl.offsetLeft,top:panelEl.offsetTop};panelEl.style.transform='none';panelEl.setPointerCapture?.(e.pointerId)}
- function moveDrag(e){if(!drag)return;const x=Math.max(8,Math.min(innerWidth-panelEl.offsetWidth-8,drag.left+e.clientX-drag.x));const y=Math.max(8,Math.min(innerHeight-panelEl.offsetHeight-8,drag.top+e.clientY-drag.y));panelEl.style.left=x+'px';panelEl.style.top=y+'px';panelEl.style.bottom='auto'}
- function endDrag(){if(drag&&panelEl){write(POS,{left:panelEl.offsetLeft,top:panelEl.offsetTop})}drag=null}
+ function place(left,top){const x=Math.max(8,Math.min(innerWidth-panelEl.offsetWidth-8,left)),y=Math.max(8,Math.min(innerHeight-panelEl.offsetHeight-8,top));Object.assign(panelEl.style,{left:x+'px',top:y+'px',right:'auto',bottom:'auto'})}
+ function keepInside(){if(panelEl&&!panelEl.hidden&&panelEl.style.top)place(panelEl.offsetLeft,panelEl.offsetTop)}
+ function startDrag(e){if(e.target.closest('button,input,label'))return;drag={x:e.clientX,y:e.clientY,left:panelEl.offsetLeft,top:panelEl.offsetTop,moved:false};panelEl.setPointerCapture?.(e.pointerId)}
+ function moveDrag(e){if(!drag)return;drag.moved=true;place(drag.left+e.clientX-drag.x,drag.top+e.clientY-drag.y)}
+ function endDrag(){if(drag?.moved)write(POS,{left:panelEl.offsetLeft,top:panelEl.offsetTop});drag=null}
+ addEventListener('resize',keepInside);
  const original=window.openReader;
  if(typeof original==='function')window.openReader=function(id,mode){
   original(id,mode);activeId=id;activeItem=(getData()||[]).find(x=>x.id===id)||null;

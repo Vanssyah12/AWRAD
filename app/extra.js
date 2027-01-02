@@ -13,8 +13,13 @@ const full=document.createElement('button');full.className='ghost';full.id='full
 const old=get(LAST,null);set(LAST,{id,offset:old&&old.id===id?old.offset:0});};
 addEventListener('scroll',()=>{const p=$('readerPage');if(current&&p&&!panel.hidden&&!panel.classList.contains('full'))set(LAST,{id:current,offset:Math.max(0,-p.getBoundingClientRect().top)})},{passive:true});
 new MutationObserver(()=>{if(!$('readerPage'))panel.classList.remove('full')}).observe(panel,{childList:true});
-const last=get(LAST,null),item=last&&getData().find(x=>x.id===last.id);
-if(item){const b=document.createElement('button');b.id='resumeBtn';b.className='primary resume';b.textContent='Lanjutkan membaca: '+item.title;b.onclick=()=>{const o=last.offset;openReader(item.id);setTimeout(()=>{if(o)scrollTo(0,$('readerPage').getBoundingClientRect().top+scrollY+o)},700)};document.querySelector('.search-wrap').before(b);}
+// satu tombol "Lanjutkan membaca" di kartu utama
+const resume=document.createElement('button');resume.type='button';resume.id='resumeBtn';resume.className='ghost resume-reading';
+const lastItem=()=>{const last=get(LAST,null),item=last&&getData().find(x=>x.id===last.id);return item?{last,item}:null};
+const refresh=()=>{const r=lastItem();resume.hidden=!r;if(r)resume.textContent='Lanjutkan membaca: '+r.item.title};
+resume.onclick=()=>{const r=lastItem();if(!r)return;const o=r.last.offset;openReader(r.item.id);setTimeout(()=>{if(o&&$('readerPage'))scrollTo(0,$('readerPage').getBoundingClientRect().top+scrollY+o)},700)};
+document.querySelector('.featured-copy').append(resume);refresh();
+new MutationObserver(()=>setTimeout(refresh)).observe(panel,{childList:true});
 // 8.15 status koneksi
 const net=document.createElement('p');net.id='netStatus';net.setAttribute('role','status');net.textContent='Anda sedang offline. Bacaan yang tersimpan tetap bisa dibuka.';document.querySelector('main').prepend(net);
 const online=()=>net.hidden=navigator.onLine;addEventListener('online',online);addEventListener('offline',online);online();
